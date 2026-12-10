@@ -46,7 +46,7 @@ struct Tutor {
 	int id;
 	char nombre[50];
 	char materia[30];
-	float valoraciones[10];
+	float valoraciones[MAX_VALORACIONES];
 	int totalValoraciones;
 	float promedio;
 };
@@ -66,7 +66,7 @@ int leerEntero(const char *mensaje, int *valor)
 	int leido;
 	int ok;
 	printf("%s", mensaje);
-	leido = scanf("%i", valor);
+	leido = scanf("%d", valor);
 	limpiarBuffer();
 	if (leido != 1) {
 		printf("Debe escribir un numero entero.\n");
@@ -242,7 +242,7 @@ float calcularPromedioValoracion(struct Tutor *tutor)
 	int i;
 	float suma = 0;
 	float promedio = 0;
-	if (tutor->totalValoraciones == 0) {
+	if (tutor->totalValoraciones <= 0 || tutor->totalValoraciones > MAX_VALORACIONES) {
 		promedio = 0;
 	} else {
 		for (i = 0; i < tutor->totalValoraciones; i++) {
